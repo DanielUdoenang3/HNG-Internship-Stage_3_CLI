@@ -80,7 +80,6 @@ def format_table(data: List[Dict[str, Any]], columns: List[str]) -> None:
 
 def print_json(data: Any) -> None:
     """Print data as formatted JSON."""
-    import json
 
     console.print_json(data=data)
 
