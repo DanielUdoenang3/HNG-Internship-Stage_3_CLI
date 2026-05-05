@@ -1,13 +1,24 @@
+black==26.3.1
 certifi==2026.4.22
 charset-normalizer==3.4.7
 click==8.3.3
 click-default-group==1.2.4
+coverage==7.13.5
 idna==3.13
+iniconfig==2.3.0
 -e file:///home/lei-nad/Desktop/Python/HNGInternship/stage_3/cli
 markdown-it-py==4.0.0
 mdurl==0.1.2
+mypy-extensions==1.1.0
+packaging==26.2
+pathspec==1.1.1
+platformdirs==4.9.6
+pluggy==1.6.0
 pygments==2.20.0
+pytest==9.0.3
+pytest-cov==7.1.0
 python-dotenv==1.2.2
+pytokens==0.4.1
 requests==2.33.1
 rich==15.0.0
 ruff==0.15.12
