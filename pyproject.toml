@@ -55,5 +55,6 @@ ignore_missing_imports = true
 
 [dependency-groups]
 dev = [
+    "black>=25.11.0",
     "ruff>=0.15.12",
 ]

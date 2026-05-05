@@ -46,15 +46,19 @@ class CallbackHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
         if CallbackHandler.callback_error:
-            html = """
+            html = (
+                """
             <html>
                 <body style="font-family: Arial, sans-serif; text-align: center; margin-top: 50px;">
                     <h1 style="color: #d32f2f;">Authentication Failed</h1>
-                    <p>Error: """ + html.escape(CallbackHandler.callback_error) + """</p>
+                    <p>Error: """
+                + html.escape(CallbackHandler.callback_error)
+                + """</p>
                     <p>You can close this window.</p>
                 </body>
             </html>
             """
+            )
         else:
             html = """
             <html>
@@ -121,9 +125,7 @@ class OAuthFlow:
             for offset in range(10):
                 try:
                     port = callback_port + offset
-                    socket.create_connection(
-                        (CLI_CALLBACK_HOST, port), timeout=0.1
-                    ).close()
+                    socket.create_connection((CLI_CALLBACK_HOST, port), timeout=0.1).close()
                 except (socket.error, socket.timeout):
                     callback_port = port
                     break
@@ -155,9 +157,7 @@ class OAuthFlow:
             from rich.console import Console
 
             console = Console()
-            console.print(
-                "\n[cyan]Opening GitHub authentication in your browser...[/cyan]"
-            )
+            console.print("\n[cyan]Opening GitHub authentication in your browser...[/cyan]")
 
             # Open browser
             webbrowser.open(auth_url)
@@ -195,11 +195,15 @@ class OAuthFlow:
                                 refresh_token = token_data.get("refresh_token")
                                 user_info = token_data.get("user_info", {})
 
-                                return True, {
-                                    "access_token": access_token,
-                                    "refresh_token": refresh_token,
-                                    "user_info": user_info,
-                                }, None
+                                return (
+                                    True,
+                                    {
+                                        "access_token": access_token,
+                                        "refresh_token": refresh_token,
+                                        "user_info": user_info,
+                                    },
+                                    None,
+                                )
 
                         error_msg = token_data.get("message", "Unknown error")
                         return False, None, error_msg

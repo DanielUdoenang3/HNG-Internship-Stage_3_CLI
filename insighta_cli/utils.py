@@ -133,9 +133,7 @@ def format_profile_table(profiles: List[Dict[str, Any]]) -> None:
     console.print(table)
 
 
-def format_paginator_info(
-    page: int, limit: int, total: int, total_pages: int
-) -> None:
+def format_paginator_info(page: int, limit: int, total: int, total_pages: int) -> None:
     """Print pagination information."""
     start = (page - 1) * limit + 1
     end = min(page * limit, total)
