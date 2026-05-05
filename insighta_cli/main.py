@@ -1,24 +1,23 @@
 """Main CLI module with all commands."""
 
-import os
 import sys
 from datetime import datetime
-import click
-from typing import Optional
 
+import click
+
+from .api_client import APIClient
 from .auth import OAuthFlow
 from .config import Credentials
-from .api_client import APIClient
 from .token_manager import TokenManager
 from .utils import (
-    print_success,
+    console,
+    format_paginator_info,
+    format_profile_table,
+    format_table,
     print_error,
     print_info,
+    print_success,
     print_warning,
-    format_table,
-    format_profile_table,
-    format_paginator_info,
-    console,
 )
 
 
@@ -318,7 +317,7 @@ def create_profile(name):
 
     # Display created profile
     profile = data.get("data", {})
-    print_success(f"Profile created successfully!")
+    print_success("Profile created successfully!")
 
     console.print("\n[bold cyan]Created Profile:[/bold cyan]")
     display_data = [

@@ -1,29 +1,27 @@
 """OAuth authentication flow with PKCE support."""
 
+import base64
+import hashlib
+import html
 import os
 import secrets
-import hashlib
-import base64
-import json
-import webbrowser
 import socket
-import urllib.parse
-from typing import Dict, Any, Optional, Tuple
-from http.server import HTTPServer, BaseHTTPRequestHandler
-from threading import Thread
-import requests
 import time
+import urllib.parse
+import webbrowser
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
+from typing import Any, Dict, Optional, Tuple
+
+import requests
 
 from .config import (
-    Credentials,
+    BACKEND_URL,
     CLI_CALLBACK_HOST,
     CLI_CALLBACK_PORT,
     GITHUB_OAUTH_AUTHORIZE,
-    GITHUB_OAUTH_ACCESS_TOKEN,
     OAUTH_SCOPES,
-    BACKEND_URL,
 )
-from .token_manager import TokenManager
 
 
 class CallbackHandler(BaseHTTPRequestHandler):

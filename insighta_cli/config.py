@@ -1,9 +1,10 @@
 """Configuration management for Insighta CLI."""
 
-import os
 import json
+import os
 from pathlib import Path
-from typing import Optional, Dict, Any
+from typing import Any, Dict, Optional
+
 from dotenv import load_dotenv
 
 # Load environment variables

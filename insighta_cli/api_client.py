@@ -1,8 +1,10 @@
 """API client for communicating with Insighta Labs+ backend."""
 
-from typing import Dict, Any, Optional, Tuple
+from typing import Any, Dict, Optional, Tuple
 from urllib.parse import urlencode
+
 import requests
+
 from .config import BACKEND_URL, Credentials
 from .token_manager import TokenManager
 
@@ -117,7 +119,9 @@ class APIClient:
             return False, {}, f"Network error: {str(e)}"
 
     @staticmethod
-    def search_profiles(query: str, page: int = 1, limit: int = 10) -> Tuple[bool, Dict[str, Any], Optional[str]]:
+    def search_profiles(
+        query: str, page: int = 1, limit: int = 10
+    ) -> Tuple[bool, Dict[str, Any], Optional[str]]:
         """Search profiles using natural language query."""
         params = {
             "q": query,

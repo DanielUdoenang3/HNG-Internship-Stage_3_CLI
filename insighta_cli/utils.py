@@ -1,14 +1,11 @@
 """Utility functions for CLI display and formatting."""
 
 import sys
-import time
-from typing import List, Dict, Any, Optional
 from datetime import datetime
+from typing import Any, Dict, List, Optional
+
 from rich.console import Console
 from rich.table import Table
-from rich.spinner import Spinner
-from rich.live import Live
-
 
 console = Console()
 

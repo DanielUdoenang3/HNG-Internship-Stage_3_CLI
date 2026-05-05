@@ -1,10 +1,11 @@
 """Token management and refresh logic."""
 
 import time
-from typing import Dict, Any, Optional, Tuple
-from datetime import datetime, timedelta
+from typing import Any, Dict, Optional, Tuple
+
 import requests
-from .config import Credentials, BACKEND_URL
+
+from .config import BACKEND_URL, Credentials
 
 
 class TokenManager:
